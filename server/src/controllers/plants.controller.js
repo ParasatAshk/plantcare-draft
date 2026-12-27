@@ -38,6 +38,11 @@ export function getPlants(req, res) {
 
   if (req.query.limit) {
     const limit = Number(req.query.limit);
+
+    if (!Number.isInteger(limit) || limit < 0) {
+      return res.status(400).json({ message: "limit must be a whole number" });
+    }
+
     plants = plants.slice(0, limit);
   }
 
