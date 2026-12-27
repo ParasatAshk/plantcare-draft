@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlantCare</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>PlantCare</h1>
+    <p>Keep track of your plants and when to water them.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 id="form-title">Add a plant</h2>
+      <form id="plant-form">
+        <input type="hidden" id="plant-id">
+        <label>Name <input type="text" id="name"></label>
+        <label>Location <input type="text" id="location" placeholder="kitchen"></label>
+        <label>Water every (days) <input type="number" id="waterEveryDays"></label>
+        <label class="row"><input type="checkbox" id="needsSun"> Needs sun</label>
+        <div class="row">
+          <button type="submit" id="save-btn">Add</button>
+          <button type="button" id="cancel-btn" hidden>Cancel</button>
+        </div>
+      </form>
+      <p id="message"></p>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2>My plants</h2>
+        <input type="text" id="filter" placeholder="Filter by location">
+      </div>
+      <ul id="plant-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
