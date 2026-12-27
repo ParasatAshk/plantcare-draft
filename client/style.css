@@ -107,3 +107,9 @@ button.danger {
 #plant-list small {
   color: #666;
 }
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
