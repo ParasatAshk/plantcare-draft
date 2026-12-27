@@ -1,0 +1,97 @@
+### List all plants (200)
+GET http://localhost:3000/api/plants
+
+### Filter by location (200)
+GET http://localhost:3000/api/plants?location=kitchen
+
+### Limit the list (200)
+GET http://localhost:3000/api/plants?limit=2
+
+### Bad limit (400)
+GET http://localhost:3000/api/plants?limit=abc
+
+### Get one plant (200)
+GET http://localhost:3000/api/plants/1
+
+### Plant does not exist (404)
+GET http://localhost:3000/api/plants/99
+
+### Bad id (400)
+GET http://localhost:3000/api/plants/abc
+
+### Create a plant (201)
+POST http://localhost:3000/api/plants
+Content-Type: application/json
+
+{
+  "name": "Cactus",
+  "location": "kitchen",
+  "waterEveryDays": 10,
+  "needsSun": true
+}
+
+### Create without name (400)
+POST http://localhost:3000/api/plants
+Content-Type: application/json
+
+{
+  "location": "kitchen",
+  "waterEveryDays": 10
+}
+
+### Create with wrong type (400)
+POST http://localhost:3000/api/plants
+Content-Type: application/json
+
+{
+  "name": "Cactus",
+  "location": "kitchen",
+  "waterEveryDays": "hello",
+  "needsSun": true
+}
+
+### Create with broken JSON (400)
+POST http://localhost:3000/api/plants
+Content-Type: application/json
+
+{ "name": "Cactus", }
+
+### Update a plant (200)
+PUT http://localhost:3000/api/plants/4
+Content-Type: application/json
+
+{
+  "name": "Big cactus",
+  "location": "living room",
+  "waterEveryDays": 14,
+  "needsSun": true
+}
+
+### Update a plant that does not exist (404)
+PUT http://localhost:3000/api/plants/99
+Content-Type: application/json
+
+{
+  "name": "Ghost",
+  "location": "nowhere",
+  "waterEveryDays": 1
+}
+
+### Update with wrong data (400)
+PUT http://localhost:3000/api/plants/1
+Content-Type: application/json
+
+{
+  "name": "",
+  "location": "kitchen",
+  "waterEveryDays": 3
+}
+
+### Delete a plant (204)
+DELETE http://localhost:3000/api/plants/4
+
+### Delete it again (404)
+DELETE http://localhost:3000/api/plants/4
+
+### Unknown route (404)
+GET http://localhost:3000/api/unknown
